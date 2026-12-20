@@ -223,7 +223,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)re
 let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(draw,120)});
 addEventListener('claude:export',e=>{if(D)e.detail.setRows('#list',D.c.map(c=>({'Nº':c.n,'Canto':c.ti,'Momento':c.mo,'También':c.tam,'Tiempo':c.tie,'Voces':c.vo,'Autor':c.au,'PDF':c.f.map(([l,id])=>l+': '+url(id)).join(' | ')})))});
 const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-const npw=p=>p.normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ');
+const npw=p=>p.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ');
 let ENC=null;
 async function unlock(key){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(ENC.iv)},key,b64(ENC.ct));
